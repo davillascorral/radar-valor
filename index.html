@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar de valor</title>
+<meta name="theme-color" content="#103d30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Radar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="ap-bar">
+<div class="ap-brand"><img src="icons/icon-192.png" alt="" width="30" height="30"><span>Radar de valor</span></div>
+<div class="ap-actions">
+<button type="button" id="ap-refresh" class="ap-btn ap-primary">Actualizar</button>
+<button type="button" id="ap-ajustes" class="ap-btn" aria-label="Ajustes">⚙</button>
+</div>
+</header>
+<div id="ap-estado" class="ap-estado" role="status" hidden></div>
+<main id="dash-root">
+<div class='rv'>
+<header id='cabecera'>
+<h1 class='rv-title'>Radar de valor · S&amp;P 500</h1>
+<p class='rv-lead' id='frase-avisos'>La más barata frente a su propia historia es <b data-draw='top' data-source='avisos' data-field='nombre' data-row='0'>—</b>: cotiza a un PER de <b data-draw='top' data-source='avisos' data-field='per' data-row='0'>—</b>, frente a <b data-draw='top' data-source='avisos' data-field='per_hist' data-row='0'>—</b> de mediana en los últimos 5 años.</p>
+<p class='rv-lead' id='frase-sin-avisos' hidden>Hoy ninguna compañía cumple todos los criterios para considerarla barata.</p>
+<p class='rv-sub'>Datos calculados el <span data-draw='res' data-source='resumen' data-field='fecha' data-row='0'>—</span> con el último precio de Yahoo Finance.</p>
+</header>
+<section class='rv-tiles' id='resumen'>
+<div class='rv-card'><div class='rv-tile-l'>Baratas hoy</div><div class='rv-tile-n' data-draw='res' data-source='resumen' data-field='baratas' data-row='0'>—</div><div class='rv-tile-s'>cumplen todos los criterios</div></div>
+<div class='rv-card'><div class='rv-tile-l'>En vigilancia</div><div class='rv-tile-n' data-draw='res' data-source='resumen' data-field='vigilar' data-row='0'>—</div><div class='rv-tile-s'>buen negocio y PER bajo, sin llegar al aviso</div></div>
+<div class='rv-card'><div class='rv-tile-l'>Compañías analizadas</div><div class='rv-tile-n' data-draw='res' data-source='resumen' data-field='total' data-row='0'>—</div><div class='rv-tile-s'>del S&amp;P 500</div></div>
+<div class='rv-card'><div class='rv-tile-l'>PER mediano del índice</div><div class='rv-tile-n' data-draw='res' data-source='resumen' data-field='per_med' data-row='0'>—</div><div class='rv-tile-s'>forward: <span data-draw='res' data-source='resumen' data-field='fwd_med' data-row='0'>—</span></div></div>
+</section>
+<section id='avisos'>
+<h2 class='rv-h2'>Avisos: acciones baratas</h2>
+<p class='rv-sub'>Buenos negocios (al menos <span data-draw='umbral' data-u='calidad'>—</span> de 5 criterios de calidad) cuyo PER está un <span data-draw='umbral' data-u='dto'>—</span> % o más por debajo de su propia mediana de 5 años, por debajo del PER mediano de su sector y con un PER forward que no supera al actual. Toca una fila para ver su ficha.</p>
+<div class='rv-scroll'>
+<table class='rv-table' data-source='avisos' data-row-key='ticker'>
+<thead><tr>
+<th class='rv-l' data-field='ticker'>Ticker</th>
+<th class='rv-l' data-field='nombre'>Compañía</th>
+<th class='rv-l' data-field='causa'>Causa de la caída</th>
+<th data-field='per'>PER</th>
+<th data-field='per_fwd'>PER forward</th>
+<th data-field='per_hist'>Su mediana 5 a.</th>
+<th data-field='dto_hist'>vs. su historia (%)</th>
+<th data-field='per_sector'>PER sector</th>
+<th data-field='dto_sector'>vs. sector (%)</th>
+<th data-field='calidad'>Calidad (0–5)</th>
+<th class='rv-l' data-field='sector'>Sector</th>
+<th data-field='var_12m'>Precio 12 meses (%)</th>
+<th data-field='potencial'>Potencial analistas (%)</th>
+<th data-field='ins_compras'>Compras de directivos (6 m)</th>
+<th data-field='div_rent'>Dividendo (%)</th>
+<th data-field='resultados'>Próximos resultados</th>
+<th data-field='desde'>Aviso desde</th>
+</tr></thead>
+<tbody data-draw='filas-avisos'></tbody>
+</table>
+</div>
+</section>
+<section id='ficha' class='rv-card'>
+<h2 class='rv-h2'><span data-draw='f' data-campo='nombre'>—</span> <span class='rv-muted' data-draw='f' data-campo='ticker'>—</span> <span data-draw='f' data-campo='senal'></span></h2>
+<p class='rv-sub'><span data-draw='f' data-campo='sector'>—</span> · precio <span data-draw='f' data-campo='precio'>—</span> $ · capitalización <span data-draw='f' data-campo='cap'>—</span> miles de millones de $</p>
+<div class='rv-stats'>
+<div><div class='rv-tile-l'>PER actual</div><div class='rv-stat-n' data-draw='f' data-campo='per'>—</div></div>
+<div><div class='rv-tile-l'>PER forward</div><div class='rv-stat-n' data-draw='f' data-campo='per_fwd'>—</div></div>
+<div><div class='rv-tile-l'>Su mediana de 5 años</div><div class='rv-stat-n' data-draw='f' data-campo='per_hist'>—</div><div class='rv-tile-s'>PER actual: <span data-draw='f' data-campo='dto_hist'>—</span> %</div></div>
+<div><div class='rv-tile-l'>Mediana de su sector</div><div class='rv-stat-n' data-draw='f' data-campo='per_sector'>—</div><div class='rv-tile-s'>PER actual: <span data-draw='f' data-campo='dto_sector'>—</span> % · forward del sector: <span data-draw='f' data-campo='fwd_sector'>—</span></div></div>
+</div>
+<h3 class='rv-h3' id='por-que'>Por qué ha bajado</h3>
+<div class='rv-stats'>
+<div><div class='rv-tile-l'>Precio, 12 meses</div><div class='rv-stat-n'><span data-draw='f' data-campo='var_12m'>—</span> %</div></div>
+<div><div class='rv-tile-l'>Desde su máximo de un año</div><div class='rv-stat-n'><span data-draw='f' data-campo='dto_max'>—</span> %</div></div>
+<div><div class='rv-tile-l'>Beneficio por acción, 12 meses</div><div class='rv-stat-n'><span data-draw='f' data-campo='bpa_12m'>—</span> %</div></div>
+<div><div class='rv-tile-l'>Precio a 1, 3 y 6 meses</div><div class='rv-tile-s'><span data-draw='f' data-campo='var_1m'>—</span> % · <span data-draw='f' data-campo='var_3m'>—</span> % · <span data-draw='f' data-campo='var_6m'>—</span> %</div></div>
+</div>
+<div id='con-comentario'>
+<p><span data-draw='c' data-campo='causa'></span> <span data-draw='c' data-campo='comentario'>—</span></p>
+<p class='rv-sub'>Analizado el <span data-draw='c' data-campo='fecha'>—</span>. Fuentes: <span data-draw='c' data-campo='fuentes'></span></p>
+</div>
+<p class='rv-sub' id='sin-comentario' hidden>Sin comentario sobre la causa: solo se redactan para las compañías con aviso de barata.</p>
+<p class='rv-sub'>Causa «Negocio»: afecta a las ventas, los márgenes o la estructura de la compañía. «Externa»: sentimiento o factores de mercado que a priori no cambian sus fundamentales. «Mixta»: hay de ambas. «Ciclo»: el PER es bajo porque los beneficios están en máximos de un ciclo que puede girar. Es una valoración orientativa a partir de noticias públicas.</p>
+<h3 class='rv-h3' id='analistas'>Estimaciones de los analistas a 12 meses</h3>
+<div class='rv-stats'>
+<div><div class='rv-tile-l'>Precio objetivo medio</div><div class='rv-stat-n'><span data-draw='f' data-campo='objetivo'>—</span> $</div><div class='rv-tile-s'>potencial: <span data-draw='f' data-campo='potencial'>—</span> % · rango <span data-draw='f' data-campo='obj_min'>—</span>–<span data-draw='f' data-campo='obj_max'>—</span> $</div></div>
+<div><div class='rv-tile-l'>Recomendación de consenso</div><div class='rv-stat-n' data-draw='f' data-campo='consenso'>—</div><div class='rv-tile-s'><span data-draw='f' data-campo='analistas'>—</span> analistas</div></div>
+<div><div class='rv-tile-l'>Beneficio por acción, próximo ejercicio</div><div class='rv-stat-n'><span data-draw='f' data-campo='bpa_est'>—</span> $</div><div class='rv-tile-s'>crecimiento: <span data-draw='f' data-campo='bpa_est_crec'>—</span> %</div></div>
+<div><div class='rv-tile-l'>Ventas, próximo ejercicio</div><div class='rv-stat-n'><span data-draw='f' data-campo='ventas_est_crec'>—</span> %</div><div class='rv-tile-s'>crecimiento estimado</div></div>
+</div>
+<h3 class='rv-h3' id='dividendo'>Dividendo y próximos resultados</h3>
+<div class='rv-stats'>
+<div><div class='rv-tile-l'>Rentabilidad por dividendo</div><div class='rv-stat-n'><span data-draw='f' data-campo='div_rent'>—</span> %</div><div class='rv-tile-s'>su media de 5 años: <span data-draw='f' data-campo='div_rent_5a'>—</span> %</div></div>
+<div><div class='rv-tile-l'>Dividendo anual por acción</div><div class='rv-stat-n'><span data-draw='f' data-campo='div_anual'>—</span> $</div><div class='rv-tile-s'>reparte el <span data-draw='f' data-campo='div_payout'>—</span> % del beneficio</div></div>
+<div><div class='rv-tile-l'>Fecha ex-dividendo</div><div class='rv-stat-n' data-draw='f' data-campo='div_ex'>—</div><div class='rv-tile-s'>la última o la próxima anunciada</div></div>
+<div><div class='rv-tile-l'>Próximos resultados</div><div class='rv-stat-n' data-draw='f' data-campo='resultados'>—</div><div class='rv-tile-s'>fecha prevista; puede cambiar</div></div>
+</div>
+<h3 class='rv-h3' id='directivos'>Compras de directivos, últimos 6 meses</h3>
+<div class='rv-stats'>
+<div><div class='rv-tile-l'>Compras en mercado</div><div class='rv-stat-n' data-draw='f' data-campo='ins_compras'>—</div><div class='rv-tile-s'>de <span data-draw='f' data-campo='ins_compradores'>—</span> directivos o consejeros</div></div>
+<div><div class='rv-tile-l'>Importe comprado</div><div class='rv-stat-n'><span data-draw='f' data-campo='ins_compra_m'>—</span> M$</div><div class='rv-tile-s'>vendido: <span data-draw='f' data-campo='ins_ventas_m'>—</span> M$</div></div>
+<div><div class='rv-tile-l'>Última compra</div><div class='rv-stat-n' data-draw='f' data-campo='ins_ultima'>—</div><div class='rv-tile-s'>mayor comprador: <span data-draw='f' data-campo='ins_quien'>—</span></div></div>
+</div>
+<p class='rv-sub'>Solo cuentan las compras con su propio dinero en el mercado, no las acciones recibidas como retribución ni el ejercicio de opciones. Las ventas son habituales y dicen poco; las compras son la señal.</p>
+<h3 class='rv-h3' id='evolucion'>Evolución en los últimos 5 años</h3>
+<div class='rv-controls'><select class='dash-select rv-js-graf' aria-label='Qué mostrar en la gráfica'><option value='per'>PER</option><option value='precio'>Precio</option></select></div>
+<div class='rv-chart' id='grafico-per' data-draw='grafico' data-source='acciones'></div>
+<p class='rv-sub' id='sin-historia' hidden>No hay suficiente historia de beneficios para dibujar su PER.</p>
+<p class='rv-legend'><span><i class='rv-sw' data-serie='per'></i><span class='rv-solo-per'>PER</span><span class='rv-solo-precio' hidden>Precio</span> a cierre de mes</span><span class='rv-solo-per'><i class='rv-sw' data-serie='hist'></i>Su mediana de 5 años</span><span class='rv-solo-per'><i class='rv-sw' data-serie='sector'></i>Mediana de su sector hoy</span><span><i class='rv-sw rv-dot' data-serie='hoy'></i>Hoy</span></p>
+<h3 class='rv-h3'>Calidad del negocio: <span data-draw='f' data-campo='calidad'>—</span> de 5</h3>
+<ul class='rv-crit'>
+<li>Rentabilidad sobre el capital (ROE) de al menos <span data-draw='umbral' data-u='roe'>—</span> %: <b data-draw='crit' data-campo='roe'>—</b> %</li>
+<li>Margen neto de al menos <span data-draw='umbral' data-u='margen'>—</span> %: <b data-draw='crit' data-campo='margen'>—</b> %</li>
+<li>Deuda sobre patrimonio no mayor que <span data-draw='umbral' data-u='deuda'>—</span>: <b data-draw='crit' data-campo='deuda'>—</b> (no se exige a la banca y los seguros cuando falta el dato)</li>
+<li>Meses con beneficio positivo en 5 años, se pide el <span data-draw='umbral' data-u='benef'>—</span> %: <b data-draw='crit' data-campo='benef_pos'>—</b> %</li>
+<li>Beneficio por acción mayor que hace 5 años: <b data-draw='crit' data-campo='bpa_crec'>—</b> %</li>
+</ul>
+</section>
+<section id='sectores'>
+<h2 class='rv-h2'>Sectores</h2>
+<p class='rv-sub'>Toca un sector para ver solo sus compañías en la lista de abajo.</p>
+<div class='rv-scroll'>
+<table class='rv-table' data-source='sectores' data-row-key='sector'>
+<thead><tr>
+<th class='rv-l' data-field='sector'>Sector</th>
+<th data-field='n'>Compañías</th>
+<th data-field='per'>PER mediano</th>
+<th data-field='fwd'>PER forward mediano</th>
+<th data-field='baratas'>Baratas</th>
+<th data-field='vigilar'>En vigilancia</th>
+</tr></thead>
+<tbody data-draw='filas-sectores'></tbody>
+</table>
+</div>
+</section>
+<section id='companias'>
+<h2 class='rv-h2'>Todas las compañías</h2>
+<div class='rv-controls'>
+<select class='dash-select' data-draw='sel-sector' aria-label='Sector' data-source='sectores'></select>
+<select class='dash-select rv-js-senal' aria-label='Señal'>
+<option value=''>Todas las señales</option>
+<option value='Barata'>Baratas</option>
+<option value='Vigilar'>En vigilancia</option>
+</select>
+<select class='dash-select rv-js-orden' aria-label='Orden'>
+<option value='senal'>Avisos primero</option>
+<option value='dto_hist'>Más baratas frente a su historia</option>
+<option value='dto_sector'>Más baratas frente a su sector</option>
+<option value='per'>PER más bajo</option>
+<option value='per_fwd'>PER forward más bajo</option>
+<option value='calidad'>Mayor calidad</option>
+<option value='cap'>Mayor tamaño</option>
+<option value='potencial'>Mayor potencial según analistas</option>
+<option value='ins_compra_m'>Más compras de directivos</option>
+<option value='div_rent'>Mayor dividendo</option>
+<option value='resultados'>Resultados más próximos</option>
+</select>
+<input type='search' class='rv-input rv-js-q' placeholder='Buscar ticker o nombre' aria-label='Buscar ticker o nombre'>
+</div>
+<div class='rv-scroll'>
+<table class='rv-table' data-source='acciones' data-row-key='ticker'>
+<thead><tr>
+<th class='rv-l' data-field='ticker'>Ticker</th>
+<th class='rv-l' data-field='nombre'>Compañía</th>
+<th class='rv-l' data-field='senal'>Señal</th>
+<th data-field='per'>PER</th>
+<th data-field='per_fwd'>PER forward</th>
+<th data-field='per_hist'>Su mediana 5 a.</th>
+<th data-field='dto_hist'>vs. su historia (%)</th>
+<th data-field='per_sector'>PER sector</th>
+<th data-field='dto_sector'>vs. sector (%)</th>
+<th data-field='calidad'>Calidad (0–5)</th>
+<th class='rv-l' data-field='sector'>Sector</th>
+<th data-field='var_12m'>Precio 12 meses (%)</th>
+<th data-field='potencial'>Potencial analistas (%)</th>
+<th data-field='ins_compras'>Compras de directivos (6 m)</th>
+<th data-field='div_rent'>Dividendo (%)</th>
+<th data-field='resultados'>Próximos resultados</th>
+<th data-field='cap'>Tamaño (miles de M$)</th>
+</tr></thead>
+<tbody data-draw='filas'></tbody>
+</table>
+</div>
+<button type='button' class='rv-btn rv-js-mas' hidden>Ver todas las de esta lista</button>
+</section>
+<details class='rv-notas' id='notas'>
+<summary>Cómo se calcula y qué limitaciones tiene</summary>
+<p>PER: precio dividido entre el beneficio por acción de los cuatro últimos trimestres publicados. Se usa el beneficio ajustado, el mismo criterio que siguen las estimaciones de los analistas, para que el PER actual, el histórico y el forward sean comparables; por eso puede diferir algo del PER contable de otras webs. PER forward: precio entre el beneficio que los analistas esperan para los próximos doce meses, según Yahoo Finance.</p>
+<p>Mediana de 5 años: valor central del PER de la compañía en los 60 últimos cierres de mes. Mediana del sector: valor central del PER de las compañías del S&amp;P 500 de su mismo sector (clasificación GICS).</p>
+<p>En vigilancia: compañías con la misma calidad y PER por debajo de su historia y de su sector, pero que aún no cumplen todo lo que exige el aviso.</p>
+<p>En el sector inmobiliario el PER es poco representativo y en compañías con pérdidas no existe. Un PER bajo también puede avisar de un problema del negocio: el radar sirve para decidir qué compañías estudiar, no es una recomendación de compra.</p>
+</details>
+</div>
+</main>
+<dialog id="ap-dlg" class="ap-dlg">
+<h2>Ajustes</h2>
+<p>Con tu token de GitHub, el botón «Actualizar» recalcula al momento las 503 compañías (tarda unos 5 minutos). El token se guarda solo en este móvil. Sin token, el botón solo recarga los últimos datos calculados.</p>
+<label for="ap-repo">Repositorio (usuario/nombre)</label>
+<input id="ap-repo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="usuario/radar-valor">
+<label for="ap-token">Token de GitHub</label>
+<input id="ap-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+<div id="ap-dlg-msg" role="status"></div>
+<div class="ap-dlg-btns">
+<button type="button" id="ap-borrar">Borrar token</button>
+<button type="button" id="ap-cancelar">Cerrar</button>
+<button type="button" id="ap-guardar" class="ap-ok-btn">Guardar</button>
+</div>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="motor.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

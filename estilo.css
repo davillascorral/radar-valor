@@ -1,0 +1,41 @@
+.rv{display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg);font-size:var(--cds-font-size-body);line-height:1.45}
+.rv-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.rv-lead{margin:var(--cds-gap-sm) 0 0}
+.rv-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.rv-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 var(--cds-gap-sm)}
+.rv-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-md)}
+.rv-muted{color:var(--color-fg-muted)}
+.rv-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:var(--cds-gap-md)}
+.rv-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.rv-tile-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.rv-tile-n{font-family:var(--font-anthropic-serif);font-weight:400;font-size:2rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.rv-tile-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.rv-scroll{overflow-x:auto}
+.rv-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-caption)}
+.rv-table th,.rv-table td{padding:7px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--color-border-line)}
+.rv-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);vertical-align:bottom}
+.rv-table .rv-l{text-align:left}
+.rv-table td.rv-nombre{max-width:11rem;overflow:hidden;text-overflow:ellipsis}
+.rv-table td.rv-ticker{font-weight:var(--cds-font-weight-medium)}
+.rv-table tbody tr{cursor:pointer}
+.rv-table tbody tr:hover,.rv-table tbody tr.rv-sel{background:var(--color-panel)}
+.rv-ok{color:var(--color-ok)}
+.rv-warn{color:var(--color-warn)}
+.rv-bad{color:var(--color-bad)}
+.rv-badge{display:inline-block;padding:0 8px;border-radius:999px;border:1px solid currentColor;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium)}
+.rv-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);margin:0 0 var(--cds-gap-md)}
+.rv-input{font:inherit;color:var(--color-fg);background-color:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:6px 10px;min-width:0;flex:1 1 160px}
+.rv-btn{font:inherit;color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:8px 14px;margin-top:var(--cds-gap-md);cursor:pointer}
+.rv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-md)}
+.rv-stat-n{font-family:var(--font-anthropic-serif);font-weight:400;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.rv-chart{position:relative;min-height:220px}
+.rv-chart svg{display:block;width:100%}
+.rv-chart text{font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans)}
+.rv-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:4px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rv-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0}
+.rv-sw{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.rv-sw.rv-dot{width:8px;height:8px;border-radius:50%}
+.rv-crit{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4px}
+.rv-notas{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.rv-notas summary{cursor:pointer;color:var(--color-fg)}
+[data-dash-source-state=refreshing]{opacity:.5}
