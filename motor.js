@@ -131,7 +131,15 @@
   function seguir(inicio) {
     var t0 = Date.now();
     var ciclo = function () {
-      return gh('/actions/workflows/' + FLUJO + '/runs?per_page=5').then(function (r) {
+      return gh('/actions/workflows/' + FLUJO + '/runs?per_page=5').catch(function (e) {
+        // Sin conexión un momento (por ejemplo, con la app en segundo plano): se vuelve a intentar.
+        if (e.status) throw e;
+        return {workflow_runs: null};
+      }).then(function (r) {
+        if (r.workflow_runs === null) {
+          if (Date.now() - t0 > 30 * 60000) return null;
+          return espera(15000).then(ciclo);
+        }
         var run = (r.workflow_runs || []).filter(function (x) { return x.event !== 'push' && Date.parse(x.created_at) >= inicio; })[0];
         if (run && run.status === 'completed') return run;
         var min = Math.max(0, Math.round((Date.now() - (run ? Date.parse(run.created_at) : t0)) / 60000));
@@ -168,7 +176,9 @@
       return cargar().then(function () { estado('Datos actualizados.', 'ok'); setTimeout(function () { if (!ocupado) estado(''); }, 6000); });
     }).catch(function (e) {
       var acceso = e.status === 401 || e.status === 403 || e.status === 404;
-      estado(acceso ? 'GitHub no acepta el acceso: revisa el repositorio y el token en Ajustes (⚙).' : 'No se pudo actualizar: ' + e.message, 'error');
+      estado(acceso ? 'GitHub no acepta el acceso: revisa el repositorio y el token en Ajustes (⚙).'
+        : !e.status ? 'No hay conexión con GitHub. Comprueba que tienes internet y vuelve a pulsar Actualizar: si ya estaba en marcha, seguirá por donde iba.'
+        : 'No se pudo actualizar: ' + e.message, 'error');
     }).then(function () { boton(false); });
   }
 
