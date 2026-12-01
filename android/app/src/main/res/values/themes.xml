@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="verde">#103D30</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/verde</item>
+        <item name="android:navigationBarColor">@color/verde</item>
+        <item name="android:windowBackground">@color/verde</item>
+        <item name="android:colorPrimary">@color/verde</item>
+        <item name="android:colorPrimaryDark">@color/verde</item>
+    </style>
+</resources>

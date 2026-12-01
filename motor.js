@@ -5,6 +5,8 @@
   var FUENTES = {acciones: 'acciones.json', avisos: 'avisos.json', comentarios: 'comentarios.json'};
   var FLUJO = 'actualizar.yml';
   var LS = 'radar-valor-ajustes';
+  var REPO_DEFECTO = 'davillascorral/radar-valor';
+  var EN_APP = location.hostname === 'appassets.androidplatform.net';
   var store = {}, calcs = {}, draws = {}, ondata = [];
   var params = Object.assign({}, DEF);
   var gen = 0, memo = {}, pendiente = false, ocupado = false;
@@ -62,7 +64,7 @@
       var p = location.pathname.split('/').filter(Boolean)[0];
       return h.split('.')[0] + '/' + (p && p !== 'index.html' ? p : h);
     }
-    return '';
+    return REPO_DEFECTO;
   }
   function repo() { return String(ajustes().repo || repoPorDefecto()).trim().replace(/^https:\/\/github\.com\//, '').replace(/\/+$/, ''); }
 
@@ -78,11 +80,16 @@
   }
   function leer(nombre) {
     var a = ajustes();
-    var porPagina = function () {
-      return fetch('data/' + nombre + '?t=' + Date.now(), {cache: 'no-store'}).then(function (res) {
+    var json = function (url) {
+      return fetch(url, {cache: 'no-store'}).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       });
+    };
+    // Sin token: los últimos datos publicados en GitHub; si no hay conexión, los que trae la app.
+    var porPagina = function () {
+      return json('https://raw.githubusercontent.com/' + repo() + '/' + (a.rama || 'main') + '/data/' + nombre + '?t=' + Date.now())
+        .catch(function () { return json('data/' + nombre); });
     };
     if (a.token && repo()) {
       return gh('/contents/data/' + nombre + '?ref=' + encodeURIComponent(a.rama || 'main') + '&t=' + Date.now(), {raw: true, headers: {Accept: 'application/vnd.github.raw+json'}})
@@ -192,6 +199,6 @@
     });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !ocupado) cargar(); });
     cargar();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+    if (!EN_APP && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 })();

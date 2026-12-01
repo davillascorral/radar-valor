@@ -1,7 +1,7 @@
 // Guarda la app para que abra rápido y sin conexión; los datos siempre se piden nuevos primero.
 var V = 'radar-valor-v1';
 var BASE = ['./', 'index.html', 'app.css', 'estilo.css', 'motor.js', 'panel.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/apple-touch-icon.png', 'https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js'];
+  'icons/icon-192.png', 'icons/apple-touch-icon.png', 'd3.min.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(BASE); }).then(function () { return self.skipWaiting(); }));
 });

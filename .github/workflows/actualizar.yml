@@ -1,1 +1,49 @@
+name: Actualizar datos
 
+on:
+  schedule:
+    - cron: "30 6 * * 2-6"   # de martes a sábado, 7:30 en Madrid (invierno)
+  workflow_dispatch:          # el botón «Actualizar» de la app
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Recalcular las 503 compañías
+        working-directory: data
+        run: |
+          pip install --quiet yfinance pandas numpy requests
+          cp avisos.json avisos_previos.json
+          cp comentarios.json comentarios_previos.json
+          python ../actualizar.py datos
+          python ../actualizar.py cierre
+          rm -f avisos_previos.json comentarios_previos.json nuevos.json pendientes.txt
+
+      - name: Guardar los datos nuevos
+        run: |
+          git config user.name "radar-valor"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Datos $(date -u +%F)" || echo "Sin cambios"
+          git push
+
+      - name: Aviso al móvil (opcional, con ntfy)
+        if: env.NTFY_TOPIC != ''
+        run: |
+          head -c 3800 data/resumen.txt | curl -s -H "Title: Radar de valor" -d @- "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
